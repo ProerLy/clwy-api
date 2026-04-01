@@ -8,7 +8,7 @@ yarn-error.log*
 .yarn
 
 # MySQL data directory (CRITICAL!)
-clwy-api/data/mysql/
+data/mysql/
 
 # Logs
 logs
