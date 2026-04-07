@@ -178,7 +178,6 @@ router.put("/:id", async (req, res, next) => {
       introduce,
       role,
     } = req.body;
-    console.log("req.body :", req.body);
 
     const updateData = {};
 
