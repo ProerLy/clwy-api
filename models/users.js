@@ -1,5 +1,6 @@
 "use strict";
 const { Model } = require("sequelize");
+const bcrypt = require("bcrypt");
 
 module.exports = (sequelize, DataTypes) => {
   class User extends Model {
@@ -95,6 +96,14 @@ module.exports = (sequelize, DataTypes) => {
             msg: "密码长度必须在6-128个字符之间",
           },
         },
+        set(value) {
+          if (value.length >= 6 && value.length <= 128) {
+            const hashedPassword = bcrypt.hashSync(value, 10);
+            this.setDataValue("password", hashedPassword);
+          } else {
+            throw new Error("密码长度必须在6-128个字符之间");
+          }
+        },
       },
       avatar: {
         type: DataTypes.STRING,
@@ -133,7 +142,7 @@ module.exports = (sequelize, DataTypes) => {
     },
     {
       sequelize,
-      modelName: "User",
+      modelName: "Users",
       tableName: "Users", // 显式指定表名为复数形式
       timestamps: true, // 自动生成 createdAt 和 updatedAt
       indexes: [
