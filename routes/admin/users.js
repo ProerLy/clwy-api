@@ -114,28 +114,10 @@ router.post("/", async (req, res, next) => {
       role = "user",
     } = req.body;
 
-    // 必填字段校验
-    if (!email || !username || !password) {
-      return failure(res, "邮箱、用户名和密码为必填项", 400);
-    }
-
-    // 基础格式校验（可扩展为正则）
-    if (typeof email !== "string" || !email.includes("@")) {
-      return failure(res, "邮箱格式无效", 400);
-    }
-
-    // 检查唯一性（可选，Sequelize 会抛错，但可提前提示）
-    const existing = await User.findOne({
-      where: { [Op.or]: [{ email }, { username }] },
-    });
-    if (existing) {
-      return failure(res, "邮箱或用户名已存在", 409);
-    }
-
     const user = await User.create({
-      email: email.trim(),
-      username: username.trim(),
-      nickname: nickname?.trim() || username.trim(),
+      email: email?.trim(),
+      username: username?.trim(),
+      nickname: nickname?.trim(),
       password, // ⚠️ 实际应加密！见下方说明
       avatar: avatar || "",
       sex: ["0", "1", "9"].includes(sex) ? sex : null,
@@ -146,8 +128,9 @@ router.post("/", async (req, res, next) => {
 
     // 返回时隐藏密码
     const { password: _, ...safeUser } = user.toJSON();
-    success(res, "创建成功", { data: safeUser }, 201);
+    success(res, "创建成功", { data: safeUser });
   } catch (error) {
+    console.log("error :", error);
     failure(res, error);
   }
 });
@@ -184,7 +167,7 @@ router.put("/:id", async (req, res, next) => {
     // 只更新显式传入的字段
     if (email !== undefined) {
       if (!email?.trim().includes("@")) {
-        return failure(res, "邮箱格式无效", 400);
+        return failure(res, "邮箱格式无效");
       }
       updateData.email = email.trim();
     }
@@ -206,7 +189,7 @@ router.put("/:id", async (req, res, next) => {
     }
 
     if (Object.keys(updateData).length === 0) {
-      return failure(res, "至少需要提供一个更新字段", 400);
+      return failure(res, "至少需要提供一个更新字段");
     }
 
     await User.update(updateData, { where: { id: userId } });

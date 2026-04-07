@@ -25,9 +25,6 @@ module.exports = {
         type: Sequelize.DATE,
       },
     });
-    await queryInterface.addIndex("Articles", ["title"], {
-      unique: true,
-    });
   },
   async down(queryInterface, Sequelize) {
     await queryInterface.dropTable("Articles");

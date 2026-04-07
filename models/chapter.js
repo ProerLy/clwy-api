@@ -65,11 +65,6 @@ module.exports = (sequelize, DataTypes) => {
       modelName: "Chapter",
       tableName: "Chapters", // 显式指定表名（复数形式）
       timestamps: true, // 自动生成 createdAt 和 updatedAt
-      indexes: [
-        {
-          fields: ["courseId"],
-        },
-      ],
     },
   );
 

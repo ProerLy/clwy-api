@@ -28,10 +28,12 @@ module.exports = (sequelize, DataTypes) => {
           isEmail: {
             msg: "邮箱格式不正确",
           },
-        },
-        unique: {
-          args: true,
-          msg: "该邮箱已被注册",
+          async isUnique(value) {
+            const user = await User.findOne({ where: { email: value } });
+            if (user) {
+              throw new Error("该邮箱已被注册");
+            }
+          },
         },
       },
       username: {
@@ -48,10 +50,12 @@ module.exports = (sequelize, DataTypes) => {
             args: [2, 30],
             msg: "用户名长度必须在2-30个字符之间",
           },
-        },
-        unique: {
-          args: true,
-          msg: "该用户名已被使用",
+          async isUnique(value) {
+            const user = await User.findOne({ where: { username: value } });
+            if (user) {
+              throw new Error("该用户名已被使用");
+            }
+          },
         },
       },
       nickname: {
@@ -67,6 +71,12 @@ module.exports = (sequelize, DataTypes) => {
           len: {
             args: [1, 50],
             msg: "昵称长度必须在1-50个字符之间",
+          },
+          async isUnique(value) {
+            const user = await User.findOne({ where: { nickname: value } });
+            if (user) {
+              throw new Error("该昵称已被使用");
+            }
           },
         },
       },
@@ -134,9 +144,6 @@ module.exports = (sequelize, DataTypes) => {
         {
           unique: true,
           fields: ["username"],
-        },
-        {
-          fields: ["role"],
         },
       ],
     },

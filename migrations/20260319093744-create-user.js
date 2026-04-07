@@ -57,9 +57,6 @@ module.exports = {
     await queryInterface.addIndex("Users", ["email"], {
       unique: true,
     });
-    await queryInterface.addIndex("Users", ["role"], {
-      unique: true,
-    });
   },
   async down(queryInterface, Sequelize) {
     await queryInterface.dropTable("Users");

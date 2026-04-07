@@ -41,19 +41,6 @@ module.exports = (sequelize, DataTypes) => {
       modelName: "Like",
       tableName: "Likes", // 显式指定表名为复数形式
       timestamps: true, // 自动生成 createdAt 和 updatedAt
-      indexes: [
-        {
-          fields: ["courseId"],
-        },
-        {
-          fields: ["userId"],
-        },
-        {
-          unique: true,
-          fields: ["courseId", "userId"],
-          name: "unique_course_user_like",
-        },
-      ],
     },
   );
 
