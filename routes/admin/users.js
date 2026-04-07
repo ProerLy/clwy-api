@@ -141,7 +141,7 @@ router.post("/", async (req, res, next) => {
       sex: ["0", "1", "9"].includes(sex) ? sex : null,
       company: company || "",
       introduce: introduce || "",
-      role: ["0", "10"].includes(role) ? role : "user",
+      role: ["0", "10"].includes(role) ? role : null,
     });
 
     // 返回时隐藏密码
@@ -196,16 +196,15 @@ router.put("/:id", async (req, res, next) => {
     if (avatar !== undefined) updateData.avatar = avatar || "";
 
     if (sex !== undefined) {
-      updateData.sex = ["0", "1", "9"].includes(sex) ? sex : 9;
+      updateData.sex = ["0", "1", "9"].includes(sex) ? sex : null;
     }
 
     if (company !== undefined) updateData.company = company || "";
     if (introduce !== undefined) updateData.introduce = introduce || "";
 
     if (role !== undefined) {
-      updateData.role = ["0", "10"].includes(role) ? role : 0;
+      updateData.role = ["0", "10"].includes(role) ? role : null;
     }
-    console.log("updateData :", updateData);
 
     if (Object.keys(updateData).length === 0) {
       return failure(res, "至少需要提供一个更新字段", 400);

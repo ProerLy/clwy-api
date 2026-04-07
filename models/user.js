@@ -93,7 +93,7 @@ module.exports = (sequelize, DataTypes) => {
       sex: {
         type: DataTypes.TINYINT.UNSIGNED,
         allowNull: false,
-        defaultValue: "9",
+        defaultValue: 9,
         validate: {
           isIn: {
             args: [["0", "1", "9"]],
@@ -112,7 +112,7 @@ module.exports = (sequelize, DataTypes) => {
       role: {
         type: DataTypes.TINYINT.UNSIGNED,
         allowNull: false,
-        defaultValue: "0",
+        defaultValue: 0,
         validate: {
           isIn: {
             args: [["0", "10"]],
