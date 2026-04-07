@@ -12,13 +12,14 @@ const adminCategoriesRouter = require("./routes/admin/categories"); // 分类
 const adminCoursesRouter = require("./routes/admin/courses"); // 课程
 const adminChapterRouter = require("./routes/admin/chapters"); // 章节
 const adminUsersRouter = require("./routes/admin/users"); // 用户
-const adminLikesRouter = require("./routes/admin/likes");
+const adminLikesRouter = require("./routes/admin/likes"); // 点赞
+const adminSettingRouter = require("./routes/admin/setting"); // 系统设置
 
 const app = express();
 
 app.use(logger("dev"));
 app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
+app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, "public")));
 app.use(cors());
@@ -32,5 +33,6 @@ app.use("/admin/courses", adminCoursesRouter); // 课程
 app.use("/admin/chapters", adminChapterRouter); // 章节
 app.use("/admin/user", adminUsersRouter); // 用户
 app.use("/admin/likes", adminLikesRouter); // 点赞
+app.use("/admin/setting", adminSettingRouter); // 系统设置
 
 module.exports = app;

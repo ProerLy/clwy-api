@@ -38,7 +38,7 @@ router.get("/", async (req, res, next) => {
     const articles = await Article.findAll({
       where,
       order: [["id", "DESC"]],
-      attributes: { exclude: ["deletedAt"] } // 如果使用软删除
+      attributes: { exclude: ["deletedAt"] }, // 如果使用软删除
     });
     success(res, "查询成功", { data: articles });
   } catch (error) {
@@ -49,12 +49,12 @@ router.get("/", async (req, res, next) => {
 /* GET /articles/page - 分页查询 */
 router.get("/page", async (req, res, next) => {
   try {
-    const { 
-      page = 1, 
-      limit = 10, 
-      title = "", 
+    const {
+      page = 1,
+      limit = 10,
+      title = "",
       content = "",
-      authorId = ""
+      authorId = "",
     } = req.query;
 
     // 安全分页参数
@@ -62,13 +62,13 @@ router.get("/page", async (req, res, next) => {
     const pageSize = Math.min(100, Math.max(1, toNumber(limit))); // 限制1-100条
 
     const where = buildWhereCondition({ title, content, authorId });
-    
+
     const { count, rows } = await Article.findAndCountAll({
       where,
       limit: pageSize,
       offset: (pageNum - 1) * pageSize,
       order: [["id", "DESC"]],
-      attributes: { exclude: ["deletedAt"] }
+      attributes: { exclude: ["deletedAt"] },
     });
 
     success(res, "查询成功", {
@@ -77,8 +77,8 @@ router.get("/page", async (req, res, next) => {
         total: count,
         page: pageNum,
         size: pageSize,
-        pages: Math.ceil(count / pageSize)
-      }
+        pages: Math.ceil(count / pageSize),
+      },
     });
   } catch (error) {
     failure(res, error);
@@ -90,15 +90,15 @@ router.get("/:id", async (req, res, next) => {
   try {
     const { id } = req.params;
     const articleId = toNumber(id);
-    
+
     if (!articleId) {
       throw new NotFoundError("无效的文章ID");
     }
 
     const article = await Article.findByPk(articleId, {
-      attributes: { exclude: ["deletedAt"] }
+      attributes: { exclude: ["deletedAt"] },
     });
-    
+
     if (!article) {
       throw new NotFoundError("文章不存在");
     }
@@ -125,7 +125,7 @@ router.post("/", async (req, res, next) => {
     const article = await Article.create({
       title: title.trim(),
       content: content.trim(),
-      authorId: toNumber(authorId) || null // 可选字段
+      authorId: toNumber(authorId) || null, // 可选字段
     });
 
     success(res, "创建成功", { data: article }, 201);
@@ -135,11 +135,11 @@ router.post("/", async (req, res, next) => {
 });
 
 /* PUT /articles/:id - 更新文章 */
-router.put("/:id", async (req, res, next) => {
+router.put("/", async (req, res, next) => {
   try {
     const { id } = req.params;
     const articleId = toNumber(id);
-    
+
     if (!articleId) {
       throw new NotFoundError("无效的文章ID");
     }
@@ -171,7 +171,7 @@ router.put("/:id", async (req, res, next) => {
     }
 
     const [updatedRows] = await Article.update(updateFields, {
-      where: { id: articleId }
+      where: { id: articleId },
     });
 
     if (updatedRows === 0) {
@@ -179,7 +179,7 @@ router.put("/:id", async (req, res, next) => {
     }
 
     const updatedArticle = await Article.findByPk(articleId, {
-      attributes: { exclude: ["deletedAt"] }
+      attributes: { exclude: ["deletedAt"] },
     });
 
     success(res, "更新成功", { data: updatedArticle });
@@ -193,13 +193,13 @@ router.delete("/:id", async (req, res, next) => {
   try {
     const { id } = req.params;
     const articleId = toNumber(id);
-    
+
     if (!articleId) {
       throw new NotFoundError("无效的文章ID");
     }
 
     const deletedRows = await Article.destroy({
-      where: { id: articleId }
+      where: { id: articleId },
     });
 
     if (deletedRows === 0) {
