@@ -138,10 +138,10 @@ router.post("/", async (req, res, next) => {
       nickname: nickname?.trim() || username.trim(),
       password, // ⚠️ 实际应加密！见下方说明
       avatar: avatar || "",
-      sex: [0, 1, 9].includes(sex) ? sex : null,
+      sex: ["0", "1", "9"].includes(sex) ? sex : null,
       company: company || "",
       introduce: introduce || "",
-      role: [0, 1].includes(role) ? role : "user",
+      role: ["0", "10"].includes(role) ? role : "user",
     });
 
     // 返回时隐藏密码
@@ -158,7 +158,7 @@ router.put("/:id", async (req, res, next) => {
     const { id } = req.params;
     const userId = Number(id);
 
-    if (isNaN(userId) || userId <= 0) {
+    if (isNaN(userId) || userId < 0) {
       throw new NotFoundError("无效的用户ID");
     }
 
@@ -178,6 +178,7 @@ router.put("/:id", async (req, res, next) => {
       introduce,
       role,
     } = req.body;
+    console.log("req.body :", req.body);
 
     const updateData = {};
 
@@ -195,15 +196,16 @@ router.put("/:id", async (req, res, next) => {
     if (avatar !== undefined) updateData.avatar = avatar || "";
 
     if (sex !== undefined) {
-      updateData.sex = [0, 1, 9].includes(sex) ? sex : null;
+      updateData.sex = ["0", "1", "9"].includes(sex) ? sex : 9;
     }
 
     if (company !== undefined) updateData.company = company || "";
     if (introduce !== undefined) updateData.introduce = introduce || "";
 
     if (role !== undefined) {
-      updateData.role = [0, 1].includes(role) ? role : "user";
+      updateData.role = ["0", "10"].includes(role) ? role : 0;
     }
+    console.log("updateData :", updateData);
 
     if (Object.keys(updateData).length === 0) {
       return failure(res, "至少需要提供一个更新字段", 400);

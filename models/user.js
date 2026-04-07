@@ -93,10 +93,10 @@ module.exports = (sequelize, DataTypes) => {
       sex: {
         type: DataTypes.TINYINT.UNSIGNED,
         allowNull: false,
-        defaultValue: 9,
+        defaultValue: "9",
         validate: {
           isIn: {
-            args: [[0, 1, 9]],
+            args: [["0", "1", "9"]],
             msg: "性别值只能为 0（男）、1（女）或 9（未选择）",
           },
         },
@@ -112,10 +112,10 @@ module.exports = (sequelize, DataTypes) => {
       role: {
         type: DataTypes.TINYINT.UNSIGNED,
         allowNull: false,
-        defaultValue: 0,
+        defaultValue: "0",
         validate: {
           isIn: {
-            args: [[0, 10]],
+            args: [["0", "10"]],
             msg: "角色值只能为 0（普通用户）或 10（管理员）",
           },
         },
